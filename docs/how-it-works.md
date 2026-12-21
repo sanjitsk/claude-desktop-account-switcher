@@ -1,4 +1,4 @@
-# How claude-profiles works
+# How Claude Desktop Account Switcher works
 
 Reference for people who want to know what `cprof` does to their computer, or who want to change it.
 

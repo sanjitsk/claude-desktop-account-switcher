@@ -1,6 +1,6 @@
 # Installs (or updates) cprof for the current user. No administrator rights needed.
 #
-#   From the web:      irm https://raw.githubusercontent.com/sanjitsk/claude-profiles/main/install.ps1 | iex
+#   From the web:      irm https://raw.githubusercontent.com/sanjitsk/claude-desktop-account-switcher/main/install.ps1 | iex
 #   From a checkout:   .\install.ps1          (builds from source with the compiler Windows already has)
 #
 # It copies two small programs to %USERPROFILE%\.claude-profiles\bin and adds that folder to your PATH.
@@ -9,7 +9,7 @@
 # and this keeps its variables and its error setting from leaking into it.
 & {
     $ErrorActionPreference = 'Stop'
-    $Repo = 'sanjitsk/claude-profiles'
+    $Repo = 'sanjitsk/claude-desktop-account-switcher'
 
     $cprofHome = if ($env:CPROF_HOME) { $env:CPROF_HOME } else { Join-Path $env:USERPROFILE '.claude-profiles' }
     $bin = Join-Path $cprofHome 'bin'

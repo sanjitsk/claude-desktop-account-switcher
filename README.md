@@ -1,6 +1,6 @@
-# claude-profiles
+# Claude Desktop Account Switcher
 
-**Separate, clearly marked Claude Desktop profiles on Windows.** Work and Personal side by side: each with its own sign-in, its own icon, and its own taskbar button.
+**Use more than one Claude Desktop account on Windows, and tell them apart at a glance.** Work and Personal side by side: each with its own sign-in, its own icon, and its own taskbar button. The command is `cprof`.
 
 <p>
   <img src="assets/icon-work.png" width="72" alt="Blue icon with a W badge">
@@ -24,10 +24,10 @@ Works with the Microsoft Store (MSIX) version of Claude Desktop. No administrato
 In PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/sanjitsk/claude-profiles/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/sanjitsk/claude-desktop-account-switcher/main/install.ps1 | iex
 ```
 
-Or download `cprof-windows.zip` from [Releases](https://github.com/sanjitsk/claude-profiles/releases), unzip it anywhere, and run `cprof.exe`.
+Or download `cprof-windows.zip` from [Releases](https://github.com/sanjitsk/claude-desktop-account-switcher/releases), unzip it anywhere, and run `cprof.exe`.
 
 To update, run the install line again. Your profiles are kept.
 
@@ -138,8 +138,8 @@ This removes the shortcuts, the helper and its scheduled task, and `cprof` itsel
 Needs nothing installed; it uses the C# compiler that ships with Windows.
 
 ```powershell
-git clone https://github.com/sanjitsk/claude-profiles
-cd claude-profiles
+git clone https://github.com/sanjitsk/claude-desktop-account-switcher
+cd claude-desktop-account-switcher
 .\build.ps1      # writes dist\cprof.exe and dist\cprof-helper.exe
 .\test.ps1       # end-to-end tests in a throwaway folder
 .\install.ps1    # install this build for your user
@@ -147,7 +147,7 @@ cd claude-profiles
 
 ## Credits
 
-The idea of starting Claude Desktop on a data folder per account comes from [claude-swap](https://github.com/realiti4/claude-swap) and its `cswap desktop` command, which is the tool to use if you want to switch Claude Code accounts. `claude-profiles` shares no code with it and covers the parts it leaves out on Windows: the Microsoft Store install, and separate icons and taskbar buttons.
+The idea of starting Claude Desktop on a data folder per account comes from [claude-swap](https://github.com/realiti4/claude-swap) and its `cswap desktop` command, which is the tool to use if you want to switch Claude Code accounts. This project shares no code with it and covers the parts it leaves out on Windows: the Microsoft Store install, and separate icons and taskbar buttons.
 
 ## License
 
