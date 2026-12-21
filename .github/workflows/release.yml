@@ -1,0 +1,26 @@
+# Push a tag like v0.1.0 to build cprof-windows.zip and attach it to a GitHub release.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: powershell
+        run: .\build.ps1
+      - name: Test
+        shell: powershell
+        run: .\test.ps1
+      - name: Package
+        shell: powershell
+        run: Compress-Archive -Path dist\cprof.exe, dist\cprof-helper.exe, README.md, LICENSE -DestinationPath cprof-windows.zip
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          files: cprof-windows.zip
+          generate_release_notes: true
